@@ -11,7 +11,7 @@ A dark creator dashboard for reviewing YouTube comments, configuring moderation 
 - Auto-reply settings UI and custom phrase/reply rules
 - Saved important-comments list
 - Deleted/moderated-comments audit view
-- Responsive dark UI
+- Responsive UI with persistent dark, white, green, blue, and red appearance presets
 
 ## Run locally
 1. Install Node.js 20+.
