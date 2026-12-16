@@ -31,7 +31,7 @@ app.get('/api/auth/status',(req,res)=>res.json({connected:!!req.session.tokens})
 app.post('/api/auth/logout',(req,res)=>req.session.destroy(()=>res.json({ok:true})));
 app.get('/api/channel',requireAuth,async(req,res)=>{try{const r=await youtubeFor(req).channels.list({part:['snippet','statistics'],mine:true});res.json(r.data.items?.[0]||null);}catch(e){res.status(500).json({error:e.message});}});
 app.get('/api/comments',requireAuth,async(req,res)=>{
- try{const yt=youtubeFor(req);const videos=await yt.videos.list({part:['snippet'],myRating:'like',maxResults:1}).catch(()=>({data:{items:[]}}));
+ try{const yt=youtubeFor(req);
  const channel=await yt.channels.list({part:['id'],mine:true});const channelId=channel.data.items?.[0]?.id;
  const r=await yt.commentThreads.list({part:['snippet','replies'],allThreadsRelatedToChannelId:channelId,order:'time',maxResults:100});
  res.json({items:r.data.items||[]});}catch(e){res.status(500).json({error:e.message});}
