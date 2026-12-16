@@ -24,11 +24,11 @@ A dark creator dashboard for reviewing YouTube comments, configuring moderation 
 The app requests YouTube read-only and comment-management scopes. A user authorizes access on Google's own consent screen; the website never asks for a Google password.
 
 ## Important implementation notes
-- The current app includes a local demo preview so the dashboard can be explored before OAuth is configured.
+- There are no seeded/sample comments. The dashboard starts empty and displays channel data only after a real Google OAuth connection.
 - The server currently supports channel lookup, fetching recent channel comment threads, posting replies, and setting comment moderation status.
-- The moderation toggles and auto-reply rules are currently UI configuration only. An AI classifier, background polling/worker, durable settings database, and production audit database still need to be added before automatic moderation/replies run unattended.
+- Moderation preferences and reply rules are currently frontend settings only. They do not yet trigger automatic moderation or replies. An AI classifier, background polling/worker, durable settings database, and production audit database are required before unattended automation.
 - YouTube's public Data API does not provide an endpoint to pin/unpin a comment. The app's Important comments area is an internal saved list, not a live YouTube pin.
-- The Deleted comments area records moderation actions made through this app in the current browser session. It cannot retrieve comments deleted outside this app or restore removed comments.
+- The Deleted comments area is currently an in-session audit view; durable moderation history still needs a database. It cannot retrieve comments deleted outside this app or restore removed comments.
 - For production, replace the default in-memory Express session store with a persistent secure session store, encrypt OAuth tokens at rest, add CSRF/rate-limit protections, and persist user settings and moderation audit events in a database. Never commit real credentials or `.env` files.
 
 ## Scripts
