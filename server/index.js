@@ -39,4 +39,5 @@ app.get('/api/comments',requireAuth,async(req,res)=>{
 app.post('/api/comments/:id/reply',requireAuth,async(req,res)=>{try{const r=await youtubeFor(req).comments.insert({part:['snippet'],requestBody:{snippet:{parentId:req.params.id,textOriginal:String(req.body.text||'').slice(0,10000)}}});res.json(r.data);}catch(e){res.status(500).json({error:e.message});}});
 app.post('/api/comments/:id/moderate',requireAuth,async(req,res)=>{try{const status=req.body.status;if(!['heldForReview','rejected','published'].includes(status))return res.status(400).json({error:'Invalid moderation status'});await youtubeFor(req).comments.setModerationStatus({id:[req.params.id],moderationStatus:status,banAuthor:false});res.json({ok:true,status});}catch(e){res.status(500).json({error:e.message});}});
 app.get('/api/health',(_,res)=>res.json({ok:true}));
+if(process.env.NODE_ENV==='production'){const dist=path.resolve(__dirname,'../dist');app.use(express.static(dist));app.get('*',(req,res)=>res.sendFile(path.join(dist,'index.html')));}
 app.listen(PORT,()=>console.log('ReplyPilot API listening on '+PORT));
