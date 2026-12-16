@@ -3,7 +3,7 @@ import {LayoutDashboard,MessageSquare,Shield,Pin,Trash2,Settings,Search,Bell,Che
 
 const nav=[['Overview',LayoutDashboard],['Comments',MessageSquare],['Bot settings',Shield],['Pinned comments',Pin],['Deleted comments',Trash2]];
 export default function App(){
- const [page,setPage]=useState('Overview'),[connected,setConnected]=useState(false),[channel,setChannel]=useState(null),[comments,setComments]=useState([]),[deleted,setDeleted]=useState([]),[pinned,setPinned]=useState([]),[search,setSearch]=useState(''),[filter,setFilter]=useState('All'),[botOn,setBotOn]=useState(false),[autoReply,setAutoReply]=useState(true),[approval,setApproval]=useState(true),[rules,setRules]=useState({swears:false,hate:false,arguments:false,spam:false,links:false}),[replyText,setReplyText]=useState('Thanks for watching! ❤️'),[notice,setNotice]=useState(''),[loading,setLoading]=useState(false);
+ const [page,setPage]=useState('Overview'),[connected,setConnected]=useState(false),[channel,setChannel]=useState(null),[comments,setComments]=useState([]),[deleted,setDeleted]=useState([]),[pinned,setPinned]=useState([]),[search,setSearch]=useState(''),[filter,setFilter]=useState('All'),[botOn,setBotOn]=useState(false),[autoReply,setAutoReply]=useState(true),[approval,setApproval]=useState(true),[rules,setRules]=useState({swears:false,hate:false,arguments:false,spam:false,links:false}),[replyText,setReplyText]=useState(''),[notice,setNotice]=useState(''),[loading,setLoading]=useState(false);
  const [autoRules,setAutoRules]=useState([]);
  const [theme,setTheme]=useState(()=>localStorage.getItem('replypilot-theme')||'dark');
  useEffect(()=>{localStorage.setItem('replypilot-theme',theme);},[theme]);
